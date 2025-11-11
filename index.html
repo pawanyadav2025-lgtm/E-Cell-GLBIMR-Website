@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Cell | GLBIMR - Fostering Innovation</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for social media and visuals --><script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles and Inter font application */
+        :root {
+            --primary-color: #4f46e5; /* Indigo-600 */
+            --accent-color: #f97316; /* Orange-600 */
+            --dark-blue: #1e293b;
+            --light-gray: #f8fafc;
+        }
+        * {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom, #ffffff 0%, #f8fafc 100%);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .header-bg {
+            background-color: var(--primary-color);
+            background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .header-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        .text-accent {
+            color: var(--accent-color);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.4);
+        }
+        /* Custom shadow for cards */
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .card-shadow:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+        /* Style for the timeline dots */
+        .timeline-dot {
+            background-color: var(--accent-color);
+        }
+        
+        /* Professional Navbar Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+        }
+        .navbar.scrolled {
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Fade-in animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+        }
+        .fade-in-scale {
+            animation: fadeInScale 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+        }
+        .fade-in-up.delay-1 { animation-delay: 0.15s; }
+        .fade-in-up.delay-2 { animation-delay: 0.3s; }
+        .fade-in-up.delay-3 { animation-delay: 0.45s; }
+        .fade-in-up.delay-4 { animation-delay: 0.6s; }
+        
+        /* Team member card animation */
+        .team-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .team-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 0.5rem;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .team-card:hover::before {
+            opacity: 1;
+        }
+        .team-card:hover {
+            transform: translateY(-8px) scale(1.03);
+        }
+        .team-card img {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .team-card:hover img {
+            transform: scale(1.15);
+        }
+        
+        /* Achievement item animation */
+        .achievement-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .achievement-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent-color), var(--primary-color));
+            transform: scaleY(0);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .achievement-item:hover::before {
+            transform: scaleY(1);
+        }
+        .achievement-item:hover {
+            transform: translateX(8px);
+            background: linear-gradient(135deg, #eef2ff 0%, #fef3e2 100%) !important;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.15);
+        }
+        
+        /* Pulse animation for CTA */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .pulse-on-hover:hover {
+            animation: pulse 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.active {
+            max-height: 500px;
+        }
+        
+        /* Logo container */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo-img {
+            height: 50px;
+            width: auto;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+        .logo-img:hover {
+            transform: scale(1.08) translateY(-2px);
+        }
+        
+        /* Partner logo section */
+        .partner-logo {
+            height: 100px;
+            width: auto;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: grayscale(20%);
+        }
+        .partner-logo:hover {
+            filter: grayscale(0%) drop-shadow(0 10px 20px rgba(99, 102, 241, 0.2));
+            transform: scale(1.12);
+        }
+        
+        /* Section titles */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            border-radius: 2px;
+        }
+        
+        /* Icon styling */
+        .icon-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px -5px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Stats counter styling */
+        .stat-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,250,252,0.9) 100%);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.2);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Professional Navigation Bar -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-3">
+                <!-- Logo Section -->
+                <div class="logo-container">
+                    <img src="IMG/Logo/GL Bajaj Logo.png" alt="GL Bajaj Logo" class="logo-img">
+                    <img src="IMG/Logo/logo e-cell.png" alt="E-Cell Logo" class="logo-img">
+                </div>
+                
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#mission-vision" class="nav-link text-gray-700 hover:text-indigo-600 font-semibold">Vision & Mission</a>
+                    <a href="#team" class="nav-link text-gray-700 hover:text-indigo-600 font-semibold">Team</a>
+                    <a href="#achievements" class="nav-link text-gray-700 hover:text-indigo-600 font-semibold">Achievements</a>
+                    <a href="#partners" class="nav-link text-gray-700 hover:text-indigo-600 font-semibold">Partners</a>
+                    <a href="mailto:E-cell@glbimr.ac.in" class="btn-primary px-5 py-2 rounded-full font-semibold text-white text-sm">Contact Us</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu md:hidden">
+                <div class="flex flex-col space-y-4 py-4">
+                    <a href="#mission-vision" class="text-gray-700 hover:text-indigo-600 font-semibold">Vision & Mission</a>
+                    <a href="#team" class="text-gray-700 hover:text-indigo-600 font-semibold">Team</a>
+                    <a href="#achievements" class="text-gray-700 hover:text-indigo-600 font-semibold">Achievements</a>
+                    <a href="#partners" class="text-gray-700 hover:text-indigo-600 font-semibold">Partners</a>
+                    <a href="mailto:E-cell@glbimr.ac.in" class="btn-primary px-5 py-2 rounded-full font-semibold text-white text-center">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header & Hero Section -->
+    <header class="header-bg text-white py-16 md:py-24 rounded-b-3xl shadow-2xl mt-20 relative">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="inline-block mb-4 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 fade-in-scale">
+                <p class="text-sm font-medium text-white/90">🚀 Empowering Future Entrepreneurs</p>
+            </div>
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-4 fade-in-up" style="font-family: 'Poppins', sans-serif;">
+                E-Cell <span class="gradient-text" style="-webkit-text-fill-color: #fff; text-shadow: 0 0 30px rgba(249, 115, 22, 0.5);">GLBIMR</span>
+            </h1>
+            <p class="text-xl sm:text-2xl md:text-3xl font-light opacity-95 mb-10 fade-in-up delay-1 max-w-3xl mx-auto leading-relaxed">
+                The Hub for <span class="font-semibold">Entrepreneurship</span> & <span class="font-semibold">Innovation</span>
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 sm:space-x-4 fade-in-up delay-2">
+                <a href="#mission-vision" class="btn-primary px-8 py-4 rounded-full font-semibold text-lg hover:ring-4 ring-white/30 inline-flex items-center justify-center">
+                    <span>Discover Our Story</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                </a>
+                <a href="#team" class="bg-white/95 text-indigo-700 px-8 py-4 rounded-full font-semibold text-lg hover:bg-white transition duration-300 shadow-xl backdrop-blur-sm inline-flex items-center justify-center">
+                    <span>Meet The Team</span>
+                    <i data-lucide="users" class="w-5 h-5 ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container --><main class="container mx-auto px-4 py-12 md:py-16">
+
+        <!-- Vision & Mission Section --><section id="mission-vision" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-4xl sm:text-5xl font-bold text-gray-800 fade-in-up inline-block">
+                    Our Foundation
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Vision Card --><div class="bg-white p-8 md:p-10 rounded-2xl card-shadow border-t-4 border-indigo-500 fade-in-up delay-1">
+                    <div class="flex items-center mb-6">
+                        <div class="icon-box mr-4">
+                            <i data-lucide="eye" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800" style="font-family: 'Poppins', sans-serif;">Vision</h3>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        To ignite the spark for out of the box thinking ability and to develop entrepreneurial skills among students.
+                    </p>
+                    <div class="mt-6 flex items-center text-sm text-indigo-600 font-semibold">
+                        <i data-lucide="lightbulb" class="w-4 h-4 mr-2"></i>
+                        Innovation Driven
+                    </div>
+                </div>
+
+                <!-- Mission Card --><div class="bg-white p-8 md:p-10 rounded-2xl card-shadow border-t-4 border-orange-500 fade-in-up delay-2">
+                    <div class="flex items-center mb-6">
+                        <div class="icon-box mr-4" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);">
+                            <i data-lucide="target" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800" style="font-family: 'Poppins', sans-serif;">Mission</h3>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        To transform the idea into real business proposition which will benefit the society and nation.
+                    </p>
+                    <div class="mt-6 flex items-center text-sm text-orange-600 font-semibold">
+                        <i data-lucide="rocket" class="w-4 h-4 mr-2"></i>
+                        Impact Focused
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section - UPDATED WITH NAMES AND ROLES --><section id="team" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-4xl sm:text-5xl font-bold text-gray-800 fade-in-up inline-block">
+                    Meet the E-Cell Team
+                </h2>
+                <p class="text-gray-600 mt-6 text-lg max-w-2xl mx-auto fade-in-up delay-1">
+                    Driven individuals committed to fostering innovation and entrepreneurship
+                </p>
+            </div>
+            
+            <div class="bg-white p-8 md:p-12 rounded-3xl card-shadow">
+                
+                <!-- Faculty Coordinator: Dr. Puneet Mohan --><div class="max-w-2xl mx-auto mb-16 text-center bg-gradient-to-br from-indigo-50 to-purple-50 p-8 rounded-2xl border-2 border-indigo-100 fade-in-scale">
+                    <div class="w-40 h-40 bg-gradient-to-br from-gray-300 to-gray-400 mx-auto rounded-full mb-6 overflow-hidden shadow-2xl border-4 border-white">
+                        <!-- Placeholder for Dr. Puneet Mohan's Photo --><img src="https://placehold.co/160x160/9CA3AF/ffffff?text=Dr.+Puneet+Mohan" 
+                             alt="Dr. Puneet Mohan" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/160x160/9CA3AF/ffffff?text=Dr.+Puneet+Mohan';"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-2" style="font-family: 'Poppins', sans-serif;">Dr. Puneet Mohan</h4>
+                    <p class="text-accent text-xl font-semibold mb-3">E-Cell Head & Coordinator</p>
+                    <p class="text-gray-600 text-base mb-4">Associate Professor, Specializing in Communication and Soft Skills.</p>
+                    <div class="inline-flex items-center px-4 py-2 bg-white rounded-full text-sm font-medium text-indigo-700 shadow-md">
+                        <i data-lucide="award" class="w-4 h-4 mr-2"></i>
+                        Faculty Coordinator
+                    </div>
+                </div>
+                
+                <h3 class="text-3xl font-bold text-center mb-10 border-b-2 pb-6 text-gray-700" style="font-family: 'Poppins', sans-serif;">
+                    Student Core Coordinators
+                </h3>
+
+                <!-- Student Team Members Grid --><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 mt-8">
+                    
+                    <!-- Member 1: Khushi Jain --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <img src="IMG/E-Cell Team/Khushi Jain.jpg" alt="Khushi Jain" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Khushi Jain</h4>
+                        <p class="text-accent text-xs font-medium">IPR Cell</p>
+                    </div>
+
+                    <!-- Member 2: Raj Kiran --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <img src="IMG/E-Cell Team/Raj Kiran.jpg" alt="Raj Kiran" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Raj Kiran</h4>
+                        <p class="text-accent text-xs font-medium">YT Channel</p>
+                    </div>
+
+                    <!-- Member 3: Shivam Thakur --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <i data-lucide="user" class="w-full h-full text-gray-500 p-5"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Shivam Thakur</h4>
+                        <p class="text-accent text-xs font-medium">Social Projects</p>
+                    </div>
+
+                    <!-- Member 4: Priyanka Chouhan --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <img src="IMG/E-Cell Team/Priyanka Chouhan.jpg" alt="Priyanka Chouhan" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Priyanka Chouhan</h4>
+                        <p class="text-accent text-xs font-medium">Social Media</p>
+                    </div>
+
+                    <!-- Member 5: Pawan Yadav --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <img src="IMG/E-Cell Team/Pawan Yadav.jpg" alt="Pawan Yadav" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Pawan Yadav</h4>
+                        <p class="text-accent text-xs font-medium">Innovation Cell</p>
+                    </div>
+
+                    <!-- Member 6: Siddharth Singh --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <i data-lucide="user" class="w-full h-full text-gray-500 p-5"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Siddharth Singh</h4>
+                        <p class="text-accent text-xs font-medium">IIC, MOE</p>
+                    </div>
+                    
+                    <!-- Member 7: Ankit Kumar --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <i data-lucide="user" class="w-full h-full text-gray-500 p-5"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Ankit Kumar</h4>
+                        <p class="text-accent text-xs font-medium">Creatives</p>
+                    </div>
+                    
+                    <!-- Member 8: Vaibhav Pratap Singh --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <i data-lucide="user" class="w-full h-full text-gray-500 p-5"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Vaibhav Pratap Singh</h4>
+                        <p class="text-accent text-xs font-medium">Events</p>
+                    </div>
+                    
+                    <!-- Member 9: Vikas Singh --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <i data-lucide="user" class="w-full h-full text-gray-500 p-5"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Vikas Singh</h4>
+                        <p class="text-accent text-xs font-medium">Copyrights</p>
+                    </div>
+                    
+                    <!-- Member 10: Anshika Gaba --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <img src="IMG/E-Cell Team/Anshika Gaba.jpg" alt="Anshika Gaba" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Anshika Gaba</h4>
+                        <p class="text-accent text-xs font-medium">Social Media</p>
+                    </div>
+                    
+                    <!-- Member 11: Nikhil Singh --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <i data-lucide="user" class="w-full h-full text-gray-500 p-5"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Nikhil Singh</h4>
+                        <p class="text-accent text-xs font-medium">Jail Projects</p>
+                    </div>
+                    
+                    <!-- Member 12: Ayam Gupta --><div class="text-center p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-xl team-card shadow-sm">
+                        <div class="w-24 h-24 bg-gray-200 mx-auto rounded-full mb-4 overflow-hidden shadow-lg border-2 border-white">
+                            <img src="IMG/E-Cell Team/Ayam Gupta.jpg" alt="Ayam Gupta" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-sm md:text-base mb-1">Ayam Gupta</h4>
+                        <p class="text-accent text-xs font-medium">HR</p>
+                    </div>
+                    
+                </div>
+                <div class="text-center mt-10 p-4 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl">
+                    <p class="text-sm text-gray-600 font-medium">
+                        <i data-lucide="heart" class="w-4 h-4 inline text-red-500"></i>
+                        Our dedicated team working towards innovation and entrepreneurship excellence
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Achievements Section --><section id="achievements" class="mb-20 bg-white p-8 md:p-12 rounded-3xl card-shadow">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-4xl sm:text-5xl font-bold text-gray-800 fade-in-up inline-block">
+                    Key Achievements
+                </h2>
+                <p class="text-gray-600 mt-6 text-lg fade-in-up delay-1">2023-2026 Milestones</p>
+            </div>
+
+            <!-- Achievement List based on the photo --><div class="space-y-4">
+
+                <!-- NEW ACHIEVEMENT: GLB HAAT --><div class="achievement-item flex items-start p-5 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl">
+                    <div class="icon-box mr-4 flex-shrink-0" style="background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); padding: 10px;">
+                        <i data-lucide="gem" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">GLB HAAT in Collaboration with Arts & Culture Club</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Successfully organized a major market/trade event to promote student ventures and cultural activities.</p>
+                    </div>
+                </div>
+                
+                <!-- Achievement 1: Innovation Ambassadors --><div class="achievement-item flex items-start p-5 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-xl">
+                    <div class="icon-box mr-4 flex-shrink-0" style="padding: 10px;">
+                        <i data-lucide="award" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">20 Innovation Ambassadors</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Empowering students to drive innovation and lead the entrepreneurial culture.</p>
+                    </div>
+                </div>
+
+                <!-- Achievement 2: Start Up Awards --><div class="achievement-item flex items-start p-5 bg-gradient-to-r from-orange-50 to-amber-50 rounded-xl">
+                    <div class="icon-box mr-4 flex-shrink-0" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); padding: 10px;">
+                        <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Start Up Awards: Pan India</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Recognition and success in prestigious startup award competitions across India.</p>
+                    </div>
+                </div>
+
+                <!-- Achievement 3: National Conclaves --><div class="achievement-item flex items-start p-5 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl">
+                    <div class="icon-box mr-4 flex-shrink-0" style="padding: 10px;">
+                        <i data-lucide="megaphone" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">2 National Conclaves on ISE</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Successfully hosted two national-level conclaves focused on Innovation and Startup Ecosystems.</p>
+                    </div>
+                </div>
+                
+                <!-- Achievement 4: Startup Policy --><div class="achievement-item flex items-start p-5 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl">
+                    <div class="icon-box mr-4 flex-shrink-0" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 10px;">
+                        <i data-lucide="file-text" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Successful Implementation of Startup Policy</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Policy successfully implemented for both non-teaching staff & students, fostering broad participation.</p>
+                    </div>
+                </div>
+
+                <!-- Achievement 5: YouTube Channel - UPDATED --><div class="achievement-item flex items-start p-5 bg-gradient-to-r from-red-50 to-pink-50 rounded-xl">
+                    <div class="icon-box mr-4 flex-shrink-0" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); padding: 10px;">
+                        <i data-lucide="youtube" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">YouTube Channel "PARIVARTAN™"</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Running an active channel (@e-cell_glbajaj_imr) dedicated to change and entrepreneurial insights.</p>
+                    </div>
+                </div>
+                
+                <!-- Achievement 6: Success Stories --><div class="achievement-item flex items-start p-5 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl">
+                    <div class="icon-box mr-4 flex-shrink-0" style="background: linear-gradient(135deg, #eab308 0%, #f59e0b 100%); padding: 10px;">
+                        <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">5 Success Stories in 2 Years from PGDM Course</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Highlighting the successful ventures launched by our PGDM students.</p>
+                    </div>
+                </div>
+
+                <!-- Achievement 7: 3 Star Rating --><div class="achievement-item flex items-start p-5 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-xl">
+                    <div class="icon-box mr-4 flex-shrink-0" style="padding: 10px;">
+                        <i data-lucide="star" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">3 Star Rating in First Year</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Achieving a strong recognition status in the very first year of operation/assessment.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Partners Section --><section id="partners" class="mb-20 bg-gradient-to-br from-indigo-50 via-purple-50 to-orange-50 p-8 md:p-12 rounded-3xl card-shadow border border-indigo-100">
+            <div class="text-center mb-8">
+                <h2 class="section-title text-4xl sm:text-5xl font-bold text-gray-800 fade-in-up inline-block">
+                    Our Partner
+                </h2>
+                <p class="text-gray-600 mt-6 text-lg fade-in-up delay-1 max-w-2xl mx-auto">
+                    Collaborating with India's premier innovation ecosystem to drive entrepreneurial excellence
+                </p>
+            </div>
+            
+            <div class="flex justify-center items-center">
+                <div class="bg-white p-10 rounded-2xl shadow-2xl fade-in-up delay-2 border-2 border-indigo-100 hover:border-indigo-300 transition-all duration-300">
+                    <img src="IMG/Logo/Institution_Inovation_Council_Logo-removebg-preview.png" 
+                         alt="Institution Innovation Council - Ministry of Education" 
+                         class="partner-logo">
+                    <div class="mt-6 text-center">
+                        <p class="text-lg font-bold text-gray-800">Institution Innovation Council</p>
+                        <p class="text-sm text-gray-600 mt-1">Ministry of Education</p>
+                        <p class="text-xs text-indigo-600 font-semibold mt-2">Government of India</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA/Contact Section --><section class="text-center py-12 rounded-3xl bg-gradient-to-r from-indigo-600 to-purple-600 fade-in-up shadow-2xl relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0di00aC0ydjRoLTR2Mmg0djRoMnYtNGg0di0yaC00em0wLTMwVjBoLTJ2NGgtNHYyaDR2NGgyVjZoNFY0aC00ek02IDM0di00SDR2NEgwdjJoNHY0aDJ2LTRoNHYtMkg2ek02IDRWMEY0djRIMHYyaDR2NGgyVjZoNFY0SDZ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30"></div>
+            <div class="relative z-10">
+                <div class="inline-block p-3 bg-white/20 rounded-full mb-4 backdrop-blur-sm">
+                    <i data-lucide="mail" class="w-8 h-8 text-white"></i>
+                </div>
+                <h3 class="text-3xl sm:text-4xl font-bold text-white mb-4" style="font-family: 'Poppins', sans-serif;">Ready to Innovate?</h3>
+                <p class="text-white/90 mb-8 text-lg max-w-xl mx-auto px-4">
+                    Connect with us to start your entrepreneurial journey and turn your ideas into reality!
+                </p>
+                <a href="mailto:E-cell@glbimr.ac.in" class="btn-primary pulse-on-hover px-10 py-4 rounded-full font-bold text-lg text-white shadow-2xl inline-flex items-center justify-center" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);">
+                    <i data-lucide="send" class="w-5 h-5 mr-2"></i>
+                    <span>Email Us: E-cell@glbimr.ac.in</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer & Social Media Links --><footer class="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-12 rounded-t-3xl mt-16 shadow-2xl">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <div class="flex justify-center items-center gap-4 mb-6">
+                    <img src="IMG/Logo/GL Bajaj Logo.png" alt="GL Bajaj" class="h-12 opacity-80 hover:opacity-100 transition-opacity">
+                    <img src="IMG/Logo/logo e-cell.png" alt="E-Cell" class="h-12 opacity-80 hover:opacity-100 transition-opacity">
+                </div>
+                <h3 class="text-2xl font-bold mb-2" style="font-family: 'Poppins', sans-serif;">Follow Our Journey</h3>
+                <p class="text-gray-400 text-sm">Stay connected with E-Cell GLBIMR</p>
+            </div>
+            
+            <!-- Social Media Icons (Use your actual links here!) --><div class="flex justify-center space-x-6 mb-10">
+                <!-- LinkedIn --><a href="[YOUR_LINKEDIN_URL]" target="_blank" class="group p-3 bg-white/10 rounded-full hover:bg-blue-600 transition-all duration-300 transform hover:scale-110 hover:shadow-lg">
+                    <i data-lucide="linkedin" class="w-7 h-7 text-gray-300 group-hover:text-white transition-colors"></i>
+                </a>
+                <!-- Instagram --><a href="https://www.instagram.com/ecellglbimr2025?igsh=MXgwdXdobmxrajhiZg==" target="_blank" class="group p-3 bg-white/10 rounded-full hover:bg-pink-600 transition-all duration-300 transform hover:scale-110 hover:shadow-lg">
+                    <i data-lucide="instagram" class="w-7 h-7 text-gray-300 group-hover:text-white transition-colors"></i>
+                </a>
+                <!-- Facebook --><a href="[YOUR_FACEBOOK_URL]" target="_blank" class="group p-3 bg-white/10 rounded-full hover:bg-blue-700 transition-all duration-300 transform hover:scale-110 hover:shadow-lg">
+                    <i data-lucide="facebook" class="w-7 h-7 text-gray-300 group-hover:text-white transition-colors"></i>
+                </a>
+                <!-- YouTube --><a href="https://youtube.com/@e-cell_glbajaj_imr.?si=ScuRiMKHu87k5g2u" target="_blank" class="group p-3 bg-white/10 rounded-full hover:bg-red-600 transition-all duration-300 transform hover:scale-110 hover:shadow-lg">
+                    <i data-lucide="youtube" class="w-7 h-7 text-gray-300 group-hover:text-white transition-colors"></i>
+                </a>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="text-sm text-gray-400 mb-2">
+                    <i data-lucide="mail" class="w-4 h-4 inline mr-1"></i>
+                    E-cell@glbimr.ac.in
+                </p>
+                <p class="text-sm text-gray-400">&copy; 2025 E-Cell | GLBIMR. All rights reserved.</p>
+                <p class="text-xs text-gray-500 mt-2">Built with <i data-lucide="heart" class="w-3 h-3 inline text-red-500"></i> for Innovation</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script to initialize Lucide icons --><script>
+        lucide.createIcons();
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 100;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
